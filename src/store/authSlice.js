@@ -12,10 +12,12 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action) => {
-      state.isLoggedIn = true;
-      state.user = action.payload;
 
       localStorage.setItem("user", JSON.stringify(action.payload));
+
+      state.isLoggedIn = true;
+      state.user = action.payload;
+      
     },
 
     logout: (state) => {

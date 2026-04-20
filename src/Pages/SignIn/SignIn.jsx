@@ -1,12 +1,21 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { login } from "../../store/authSlice";
+import { getUsers } from "../../services/api";
 import "./SignIn.css";
 
 function SignIn() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate("/");
+    }
+  }, [isLoggedIn, navigate]);
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -14,29 +23,23 @@ function SignIn() {
 
   const fakePasswords = {
     Bret: "111",
-    Antonette: "222",
-    Samantha: "333",
-    Karianne: "444",
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!username || !password) {
-      return alert("Username dan password wajib diisi");
+      alert("Username dan password wajib diisi");
+      return;
     }
 
+    setLoading(true);
+
     try {
-      setLoading(true);
-
-      const res = await fetch(
-        "https://jsonplaceholder.typicode.com/users"
-      );
-
-      const users = await res.json();
+      const users = await getUsers();
 
       const foundUser = users.find(
-        user => user.username === username
+        (user) => user.username === username
       );
 
       if (!foundUser) {
@@ -50,13 +53,13 @@ function SignIn() {
       }
 
       dispatch(login(foundUser));
-      navigate("/");
 
       alert("Login berhasil!");
+      navigate("/");
 
-    } catch (err) {
-      console.error(err);
-      alert("Terjadi error");
+    } catch (error) {
+      console.error(error);
+      alert("Terjadi error saat login");
     } finally {
       setLoading(false);
     }
@@ -84,9 +87,9 @@ function SignIn() {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button 
-            type="submit" 
-            className="signin-button" 
+          <button
+            type="submit"
+            className="signin-button"
             disabled={loading}
           >
             {loading ? "Loading..." : "Sign In"}

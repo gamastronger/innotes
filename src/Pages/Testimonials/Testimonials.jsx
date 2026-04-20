@@ -1,5 +1,8 @@
 import Strengthening from "./Strengthening/Strengthening";
 import Testimoni from "./Testimoni/Testimoni";
+import user1 from "../../assets/images/user1.png";
+import user2 from "../../assets/images/user2.png";
+import user3 from "../../assets/images/user3.png";
 
 export default function Testimonials() {
   const testimonialsData = [
@@ -9,6 +12,7 @@ export default function Testimonials() {
       role: "Owner",
       message:
         "InnoTees really brought my imagination to life! The t-shirt designs are amazing and high quality.",
+      image:user1,
     },
     {
       id: 2,
@@ -16,6 +20,7 @@ export default function Testimonials() {
       role: "Director",
       message:
         "With InnoTees, I can create unique and personalized t-shirt designs. Their customer service is also very helpful.",
+      image:user2,
     },
     {
       id: 3,
@@ -23,6 +28,7 @@ export default function Testimonials() {
       role: "Designer",
       message:
         "InnoTees allows me to express my creativity in an interesting way. The t-shirts I make are always a favorite.",
+      image:user3,
     },
   ];
 

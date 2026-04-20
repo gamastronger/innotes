@@ -1,5 +1,5 @@
 import { useState } from "react";
-import './fromPosts.css'
+import './formPosts.css'
 
 function FormPosts({ onAddPost }) {
   const [title, setTitle] = useState("");

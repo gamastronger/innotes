@@ -1,31 +1,30 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-function useFetch(url) {
+function useFetch(fetchFunction) {
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const controller = new AbortController();
+    console.log("test")
+    const fetchData = async () => { 
+      
+      try {
+        setLoading(true); 
+        const result = await fetchFunction(); 
+        setData(result); 
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    fetch(url, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error("Gagal mengambil data");
-        return res.json();
-      })
-      .then((result) => {
-        setData(result);
-        setError(null);
-      })
-      .catch((err) => {
-        if (err.name !== "AbortError") {
-          setError(err.message);
-        }
-      });
+    fetchData();
+  }, [fetchFunction]);
+  
 
-    return () => controller.abort();
-  }, [url]);
-
-  return { data, error };
+  return { data, loading, error }; 
 }
 
 export default useFetch;

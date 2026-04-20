@@ -7,6 +7,8 @@ import Navbar from './components/Navbar/Navbar.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import Posts from './Pages/Posts/Posts.jsx'
 import SignIn from "./Pages/SignIn/SignIn.jsx";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PostsQuery from "./Pages/PostsQuery/PostsQuery.jsx";
 
 function App() {
   return (
@@ -17,7 +19,15 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/testimonials" element={<Testimonials />} />
-          <Route path="/posts" element={<Posts />} />
+          <Route
+            path="/posts"
+            element={
+              <ProtectedRoute>
+                <Posts />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/posts-query" element={<PostsQuery />} />
       </Routes>
       <Footer
       email="refasetyagama@gmail.com"

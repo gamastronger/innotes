@@ -1,4 +1,5 @@
 import "./Tshirt.css";
+import ProductCard from "../../../components/ProductCard";
 
 function Tshirt({ title, description, products }) {
   return (
@@ -10,11 +11,8 @@ function Tshirt({ title, description, products }) {
 
       <div className="product-grid">
         {products.map(({ id, name, price, image }) => (
-          <div className="product-card" key={id}>
-            <img src={image} alt={name} />
-            <h4>{name}</h4>
-            <p className="price">{price}</p>
-          </div>
+
+          <ProductCard key={id} id={id} name={name} price={price} image={image}/>
         ))}
       </div>
     </section>

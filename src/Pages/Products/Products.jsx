@@ -34,7 +34,7 @@ function Products() {
   ];
 
   return (
-    <main className="products-page">
+    <main>
       <Printing
         title="T-shirt printing made easy."
         description="Bring your creative ideas to life with ease."
