@@ -9,6 +9,11 @@ import Posts from './Pages/Posts/Posts.jsx'
 import SignIn from "./Pages/SignIn/SignIn.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PostsQuery from "./Pages/PostsQuery/PostsQuery.jsx";
+import DesignStudio from "./Pages/DesignStudio/DesignStudio.jsx";
+import Cart from "./Pages/Cart/Cart.jsx";
+import Checkout from "./Pages/Checkout/Checkout.jsx";
+import Payment from "./Pages/Payment/Payment.jsx";
+import PaymentSuccess from "./Pages/Payment/PaymentSuccess.jsx";
 
 function App() {
   return (
@@ -18,6 +23,11 @@ function App() {
           <Route path="/signin" element={<SignIn />} />
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/design/:productId" element={<DesignStudio />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/payment" element={<Payment />} />
+          <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route
             path="/posts"

@@ -1,0 +1,71 @@
+.payment-page {
+  min-height: 80vh;
+  padding: 36px 16px 64px;
+  background: linear-gradient(180deg, #fef7ec, #edf4ff);
+}
+
+.payment-box {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.payment-box h1 {
+  margin-top: 0;
+}
+
+.payment-guide {
+  background: #fff8e8;
+  border: 1px solid #f6d9a8;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.payment-guide p {
+  margin-bottom: 0;
+}
+
+.payment-list {
+  margin: 14px 0;
+  border: 1px solid #eceff3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eceff3;
+}
+
+.payment-item:last-child {
+  border-bottom: 0;
+}
+
+.payment-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.total-final {
+  margin-top: 14px;
+  border-top: 1px solid #eceff3;
+  padding-top: 12px;
+}
+
+.payment-box button {
+  margin-top: 12px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: #0b4eb2;
+  color: #fff;
+  padding: 12px;
+  font-weight: 700;
+}

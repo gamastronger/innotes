@@ -23,13 +23,14 @@
 
 .nav-menu {
   display: flex;
-  gap: 28px;
+  gap: 22px;
 }
 
 .nav-menu a {
   text-decoration: none;
   color: #222;
   font-weight: 500;
+  font-size: 14px;
   transition: color 0.2s ease;
 }
 

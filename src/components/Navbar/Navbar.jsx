@@ -6,6 +6,9 @@ import { logout } from "../../store/authSlice.js";
 
 const Navbar = () => {
   const { isLoggedIn, user } = useSelector(state => state.auth);
+  const cartCount = useSelector((state) =>
+    state.cart.cartItems.reduce((total, item) => total + item.quantity, 0)
+  );
   const dispatch = useDispatch();
 
   return (
@@ -23,6 +26,7 @@ const Navbar = () => {
         <nav className="nav-menu">
           <Link to="/">Home</Link>
           <Link to="/products">T-Shirt</Link>
+          <Link to="/cart">Cart ({cartCount})</Link>
           <Link to="/testimonials">Testimonies</Link>
           <Link to="/posts">Posts</Link>
         </nav>

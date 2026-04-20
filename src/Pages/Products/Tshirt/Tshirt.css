@@ -47,10 +47,54 @@
   margin-bottom: 6px;
 }
 
+.product-description {
+  color: #5f5f5f;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 auto 14px;
+  width: 85%;
+}
+
 .price {
   font-size: 13px;
   color: #16a34a;
   font-weight: 500;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-design,
+.btn-add-cart {
+  border: 1px solid #1d1d1d;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.btn-design {
+  color: #ffffff;
+  background: #1d1d1d;
+}
+
+.btn-design:hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.btn-add-cart {
+  color: #1d1d1d;
+  background: #ffffff;
+}
+
+.btn-add-cart:hover {
+  background: #f2f2f2;
 }
 
 .price span {

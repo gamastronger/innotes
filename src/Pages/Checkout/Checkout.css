@@ -1,0 +1,70 @@
+.checkout-page {
+  min-height: 80vh;
+  padding: 36px 16px 64px;
+  background: linear-gradient(180deg, #eef5ff, #fff8ed);
+}
+
+.checkout-form {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.checkout-form h1 {
+  margin-top: 0;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.checkout-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #111827;
+  font-size: 14px;
+}
+
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.checkout-summary {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.checkout-summary p,
+.checkout-summary strong {
+  margin: 5px 0;
+}
+
+.checkout-form button {
+  border: 0;
+  border-radius: 10px;
+  background: #0b4eb2;
+  color: #fff;
+  padding: 11px 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 880px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}
