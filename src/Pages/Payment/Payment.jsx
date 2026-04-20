@@ -24,7 +24,7 @@ function Payment() {
 
   const subtotal = cartItems.reduce(
     (total, item) => total + item.unitPrice * item.quantity,
-    0
+    0,
   );
   const total = subtotal + (checkoutDraft.shippingCost || 0);
 
@@ -33,7 +33,7 @@ function Payment() {
       completeOrder({
         paidAt: new Date().toISOString(),
         method: checkoutDraft.paymentMethod,
-      })
+      }),
     );
 
     navigate("/payment/success");

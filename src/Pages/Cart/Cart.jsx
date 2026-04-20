@@ -11,7 +11,7 @@ function Cart() {
 
   const subtotal = cartItems.reduce(
     (total, item) => total + item.quantity * item.unitPrice,
-    0
+    0,
   );
 
   if (!cartItems.length) {
@@ -19,7 +19,9 @@ function Cart() {
       <section className="cart-page">
         <div className="cart-empty">
           <h2>Keranjang masih kosong</h2>
-          <p>Pilih produk dulu lalu custom desain untuk melanjutkan checkout.</p>
+          <p>
+            Pilih produk dulu lalu custom desain untuk melanjutkan checkout.
+          </p>
           <Link to="/products">Lihat Produk</Link>
         </div>
       </section>
@@ -41,7 +43,8 @@ function Cart() {
                   Ukuran {item.size} | {item.shirtColor} | {item.printMethod}
                 </p>
                 <p>
-                  Area Print: {item.printArea?.width || "-"} x {item.printArea?.height || "-"} cm
+                  Area Print: {item.printArea?.width || "-"} x{" "}
+                  {item.printArea?.height || "-"} cm
                 </p>
                 <strong>{formatRupiah(item.unitPrice)}</strong>
               </div>
@@ -58,11 +61,14 @@ function Cart() {
                       updateItemQuantity({
                         cartId: item.cartId,
                         quantity: Number(event.target.value),
-                      })
+                      }),
                     )
                   }
                 />
-                <button type="button" onClick={() => dispatch(removeItem(item.cartId))}>
+                <button
+                  type="button"
+                  onClick={() => dispatch(removeItem(item.cartId))}
+                >
                   Hapus
                 </button>
               </div>
@@ -78,7 +84,9 @@ function Cart() {
           </div>
           <p>Biaya pengiriman akan dihitung saat checkout.</p>
 
-          <button type="button" onClick={() => navigate("/checkout")}>Lanjut Checkout</button>
+          <button type="button" onClick={() => navigate("/checkout")}>
+            Lanjut Checkout
+          </button>
           <Link to="/products">Tambah Produk</Link>
         </aside>
       </div>

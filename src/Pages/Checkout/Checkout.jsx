@@ -28,8 +28,12 @@ function Checkout() {
   });
 
   const subtotal = useMemo(
-    () => cartItems.reduce((total, item) => total + item.quantity * item.unitPrice, 0),
-    [cartItems]
+    () =>
+      cartItems.reduce(
+        (total, item) => total + item.quantity * item.unitPrice,
+        0,
+      ),
+    [cartItems],
   );
 
   const shippingCost = shippingOptions[formData.courier] || 0;
@@ -49,7 +53,14 @@ function Checkout() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const requiredFields = ["name", "email", "phone", "address", "city", "postalCode"];
+    const requiredFields = [
+      "name",
+      "email",
+      "phone",
+      "address",
+      "city",
+      "postalCode",
+    ];
     const hasEmpty = requiredFields.some((field) => !formData[field].trim());
 
     if (hasEmpty) {
@@ -72,7 +83,7 @@ function Checkout() {
         },
         paymentMethod: formData.paymentMethod,
         shippingCost,
-      })
+      }),
     );
 
     navigate("/payment");
@@ -91,12 +102,21 @@ function Checkout() {
 
           <label>
             Email
-            <input name="email" type="email" value={formData.email} onChange={handleChange} />
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+            />
           </label>
 
           <label>
             No. Telepon
-            <input name="phone" value={formData.phone} onChange={handleChange} />
+            <input
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+            />
           </label>
 
           <label>
@@ -107,18 +127,31 @@ function Checkout() {
 
         <label>
           Alamat Lengkap
-          <textarea name="address" rows="3" value={formData.address} onChange={handleChange} />
+          <textarea
+            name="address"
+            rows="3"
+            value={formData.address}
+            onChange={handleChange}
+          />
         </label>
 
         <div className="checkout-grid">
           <label>
             Kode Pos
-            <input name="postalCode" value={formData.postalCode} onChange={handleChange} />
+            <input
+              name="postalCode"
+              value={formData.postalCode}
+              onChange={handleChange}
+            />
           </label>
 
           <label>
             Kurir
-            <select name="courier" value={formData.courier} onChange={handleChange}>
+            <select
+              name="courier"
+              value={formData.courier}
+              onChange={handleChange}
+            >
               <option value="jne">JNE Regular</option>
               <option value="jnt">J&T Express</option>
               <option value="sicepat">SiCepat Best</option>
@@ -127,7 +160,11 @@ function Checkout() {
 
           <label>
             Metode Pembayaran
-            <select name="paymentMethod" value={formData.paymentMethod} onChange={handleChange}>
+            <select
+              name="paymentMethod"
+              value={formData.paymentMethod}
+              onChange={handleChange}
+            >
               <option value="va-bca">Virtual Account BCA</option>
               <option value="va-bni">Virtual Account BNI</option>
               <option value="ewallet">E-Wallet</option>

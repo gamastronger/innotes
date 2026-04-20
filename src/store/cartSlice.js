@@ -40,7 +40,7 @@ const persistState = (state) => {
       checkoutDraft: state.checkoutDraft,
       latestOrder: state.latestOrder,
       orderHistory: state.orderHistory,
-    })
+    }),
   );
 };
 
@@ -70,7 +70,7 @@ const cartSlice = createSlice({
     },
     removeItem: (state, action) => {
       state.cartItems = state.cartItems.filter(
-        (entry) => entry.cartId !== action.payload
+        (entry) => entry.cartId !== action.payload,
       );
       persistState(state);
     },
@@ -90,7 +90,7 @@ const cartSlice = createSlice({
 
       const subtotal = state.cartItems.reduce(
         (total, item) => total + item.unitPrice * item.quantity,
-        0
+        0,
       );
       const shippingCost = state.checkoutDraft.shippingCost || 0;
 

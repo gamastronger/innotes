@@ -14,7 +14,9 @@ function PaymentSuccess() {
     <section className="success-page">
       <div className="success-box">
         <h1>Pembayaran Berhasil</h1>
-        <p>Terima kasih, pesanan custom kamu sedang diproses oleh tim produksi.</p>
+        <p>
+          Terima kasih, pesanan custom kamu sedang diproses oleh tim produksi.
+        </p>
 
         <div className="success-meta">
           <p>

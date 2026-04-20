@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { addCustomItem } from "../../store/cartSlice";
-import { printMethods, tshirtProducts, tshirtSizeChart } from "../../data/products";
+import {
+  printMethods,
+  tshirtProducts,
+  tshirtSizeChart,
+} from "../../data/products";
 import { formatRupiah } from "../../utils/currency";
 import "./DesignStudio.css";
 
@@ -15,8 +19,9 @@ function DesignStudio() {
   const [isDrawing, setIsDrawing] = useState(false);
 
   const product = useMemo(
-    () => tshirtProducts.find((entry) => String(entry.id) === String(productId)),
-    [productId]
+    () =>
+      tshirtProducts.find((entry) => String(entry.id) === String(productId)),
+    [productId],
   );
 
   const [selectedSize, setSelectedSize] = useState("M");
@@ -32,16 +37,21 @@ function DesignStudio() {
   const [drawingDataUrl, setDrawingDataUrl] = useState("");
 
   const selectedSizeData = useMemo(
-    () => tshirtSizeChart.find((entry) => entry.size === selectedSize) || tshirtSizeChart[1],
-    [selectedSize]
+    () =>
+      tshirtSizeChart.find((entry) => entry.size === selectedSize) ||
+      tshirtSizeChart[1],
+    [selectedSize],
   );
 
   const selectedMethodData = useMemo(
-    () => printMethods.find((entry) => entry.id === selectedMethod) || printMethods[0],
-    [selectedMethod]
+    () =>
+      printMethods.find((entry) => entry.id === selectedMethod) ||
+      printMethods[0],
+    [selectedMethod],
   );
 
-  const unitPrice = (product?.price || 0) + (selectedMethodData?.surcharge || 0);
+  const unitPrice =
+    (product?.price || 0) + (selectedMethodData?.surcharge || 0);
   const subtotal = unitPrice * quantity;
 
   useEffect(() => {
@@ -158,7 +168,7 @@ function DesignStudio() {
           width: selectedSizeData.printWidth,
           height: selectedSizeData.printHeight,
         },
-      })
+      }),
     );
 
     navigate("/cart");
@@ -170,20 +180,27 @@ function DesignStudio() {
         <article className="studio-control">
           <h1>Design Studio Kaos</h1>
           <p>
-            Sesuaikan ukuran kaos dan area cetak agar desainmu proporsional sebelum checkout.
+            Sesuaikan ukuran kaos dan area cetak agar desainmu proporsional
+            sebelum checkout.
           </p>
 
           <div className="studio-group">
             <label htmlFor="size">Ukuran Kaos</label>
-            <select id="size" value={selectedSize} onChange={(event) => setSelectedSize(event.target.value)}>
+            <select
+              id="size"
+              value={selectedSize}
+              onChange={(event) => setSelectedSize(event.target.value)}
+            >
               {tshirtSizeChart.map((entry) => (
                 <option key={entry.size} value={entry.size}>
-                  {entry.size} - Dada {entry.chest} cm, Panjang {entry.length} cm
+                  {entry.size} - Dada {entry.chest} cm, Panjang {entry.length}{" "}
+                  cm
                 </option>
               ))}
             </select>
             <small>
-              Area desain size {selectedSize}: {selectedSizeData.printWidth} x {selectedSizeData.printHeight} cm
+              Area desain size {selectedSize}: {selectedSizeData.printWidth} x{" "}
+              {selectedSizeData.printHeight} cm
             </small>
           </div>
 
@@ -253,13 +270,22 @@ function DesignStudio() {
 
           <div className="studio-group">
             <label htmlFor="upload">Upload Gambar (opsional)</label>
-            <input id="upload" type="file" accept="image/*" onChange={handleUpload} />
+            <input
+              id="upload"
+              type="file"
+              accept="image/*"
+              onChange={handleUpload}
+            />
           </div>
 
           <div className="studio-group">
             <label>Menu Menggambar</label>
             <div className="draw-config">
-              <input type="color" value={brushColor} onChange={(event) => setBrushColor(event.target.value)} />
+              <input
+                type="color"
+                value={brushColor}
+                onChange={(event) => setBrushColor(event.target.value)}
+              />
               <input
                 type="range"
                 min="2"
@@ -295,7 +321,9 @@ function DesignStudio() {
                 min="1"
                 max="50"
                 value={quantity}
-                onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))}
+                onChange={(event) =>
+                  setQuantity(Math.max(1, Number(event.target.value) || 1))
+                }
               />
             </div>
             <div className="studio-price-box">
@@ -305,7 +333,11 @@ function DesignStudio() {
             </div>
           </div>
 
-          <button type="button" className="studio-submit" onClick={handleAddToCart}>
+          <button
+            type="button"
+            className="studio-submit"
+            onClick={handleAddToCart}
+          >
             Simpan Desain & Lanjut ke Cart
           </button>
         </article>
@@ -314,14 +346,28 @@ function DesignStudio() {
           <h2>{product.name}</h2>
           <p>{formatRupiah(product.price)} + custom print</p>
 
-          <div className={`shirt-preview color-${shirtColor.toLowerCase().replace(/[^a-z]+/g, "")}`}>
+          <div
+            className={`shirt-preview color-${shirtColor.toLowerCase().replace(/[^a-z]+/g, "")}`}
+          >
             <div
               className="print-area"
               style={{ transform: `scale(${designScale / 100})` }}
               title={`Area ${selectedSizeData.printWidth} x ${selectedSizeData.printHeight} cm`}
             >
-              {uploadedImage ? <img src={uploadedImage} alt="uploaded design" className="design-image" /> : null}
-              {drawingDataUrl ? <img src={drawingDataUrl} alt="drawing design" className="design-drawing" /> : null}
+              {uploadedImage ? (
+                <img
+                  src={uploadedImage}
+                  alt="uploaded design"
+                  className="design-image"
+                />
+              ) : null}
+              {drawingDataUrl ? (
+                <img
+                  src={drawingDataUrl}
+                  alt="drawing design"
+                  className="design-drawing"
+                />
+              ) : null}
               <p style={{ color: designTextColor }}>{designText}</p>
             </div>
           </div>
@@ -337,7 +383,10 @@ function DesignStudio() {
             </thead>
             <tbody>
               {tshirtSizeChart.map((entry) => (
-                <tr key={entry.size} className={entry.size === selectedSize ? "active-size" : ""}>
+                <tr
+                  key={entry.size}
+                  className={entry.size === selectedSize ? "active-size" : ""}
+                >
                   <td>{entry.size}</td>
                   <td>{entry.chest}</td>
                   <td>{entry.length}</td>
